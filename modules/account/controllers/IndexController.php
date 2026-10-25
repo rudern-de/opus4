@@ -133,15 +133,17 @@ class Account_IndexController extends Application_Controller_Action
 
                 if (isset($config->account->editPasswordOnly) && (! filter_var($config->account->editPasswordOnly, FILTER_VALIDATE_BOOLEAN))) {
                     $account->setFirstName($firstname);
-                    $account->setLastName($lastname);
-                    $account->setEmail($email);
+		    $account->setLastName($lastname);
+		    // disabled for DRV
+                    //$account->setEmail($email);
 
                     $logger->debug('login = ' . $login);
                     $logger->debug('new login = ' . $newLogin);
 
                     $isLoginChanged = $login === $newLogin ? false : true;
 
-                    if ($isLoginChanged && ($login !== 'admin')) {
+		    // disabled for DRV
+                    if (false && $isLoginChanged && ($login !== 'admin')) {
                         $logger->debug('login changed');
                         $account->setLogin($newLogin);
                     }

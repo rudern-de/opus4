@@ -139,8 +139,11 @@ class AuthController extends Application_Controller_Action
 
         // Overwrite auth adapter if config-key is set.
         $config = $this->getConfig();
-        if (isset($config, $config->authenticationModule) && ($config->authenticationModule === 'Ldap')) {
-            $auth = new LdapAuthAdapter();
+        if (isset($config, $config->authenticationModule)) {
+            $authenticationModule = $config->authenticationModule;
+            $auth                 = $authenticationModule === 'Ldap'
+                ? new LdapAuthAdapter()
+                : new $authenticationModule();
         }
 
         // Perfom authentication attempt

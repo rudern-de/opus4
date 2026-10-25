@@ -48,6 +48,6 @@ class IndexController extends Application_Controller_Action
      */
     public function indexAction()
     {
-        $this->_helper->getHelper('Redirector')->gotoSimple('index', 'index', 'home');
+        $this->_helper->getHelper('Redirector')->gotoSimple('index', 'index', 'drv');
     }
 }

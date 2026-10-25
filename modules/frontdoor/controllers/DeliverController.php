@@ -25,7 +25,12 @@
  * along with OPUS; if not, write to the Free Software Foundation, Inc., 51
  * Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
  *
- * @copyright   Copyright (c) 2008, OPUS 4 development team
+ * @category    Application
+ * @package     Module_Frontdoor
+ * @author      Felix Ostrowski <ostrowski@hbz-nrw.de>
+ * @author      Jens Schwidder <schwidder@zib.de>
+ * @author      Steffen Christgau <steffen.christgau@rudern.de>
+ * @copyright   Copyright (c) 2008-2019, OPUS 4 development team
  * @license     http://www.gnu.org/licenses/gpl.html General Public License
  */
 
@@ -89,6 +94,21 @@ class Frontdoor_DeliverController extends Application_Controller_Action
             $this->handleDeliveryError($e);
             return;
         }
+
+	// DRV extension: download is only possible if you are logged in (and have accepted terms of use during registration)
+	$login = \Zend_Auth::getInstance()->getIdentity();
+	if (empty($login)) {
+		$returnParams = $this->_helper->returnParams();
+
+            $this->getResponse()->setHttpResponseCode(401);
+            $this->view->title = $this->view->translate('drv_auth_required_title');
+	    $this->view->message = sprintf(
+		    $this->view->translate('drv_auth_required_message'),
+		    $this->view->url(array_merge([ 'module' => 'default', 'controller' => 'auth', 'action' => 'index' ], $returnParams)),
+		    $this->view->url([ 'module' => 'drv', 'controller' => 'registration', 'action' => 'index' ])
+	    );
+            return $this->render('generic-error');
+	}
 
         $this->disableViewRendering();
 
@@ -193,7 +213,7 @@ class Frontdoor_DeliverController extends Application_Controller_Action
 
         if ($doc === null) {
             return $filePath;
-        }
+	}
 
         // if a PDF cover should be served for this file, create a file copy that includes an
         // appropriate cover page and return its path (instead of the original file's path)

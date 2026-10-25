@@ -5,7 +5,7 @@
         <home>
             <type>mvc</type>
             <label>home_menu_label</label>
-            <module>home</module>
+            <module>drv</module>
             <controller>index</controller>
             <action>index</action>
         </home>

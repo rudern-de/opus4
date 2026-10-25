@@ -83,7 +83,7 @@
         <seg>Login failed. Invalid credentials.</seg>
       </tuv>
       <tuv xml:lang="de">
-        <seg>Die Eingabe ist ungültig.</seg>
+        <seg>Login fehlgeschlagen. Ungültiger Benutzername oder Passwort.</seg>
       </tuv>
     </tu>
 
@@ -92,7 +92,7 @@
         <seg>Authenticated successfully.</seg>
       </tuv>
       <tuv xml:lang="de">
-        <seg>Erfolgreich authentifiziert.</seg>
+        <seg>Erfolgreich angemeldet.</seg>
       </tuv>
     </tu>
 

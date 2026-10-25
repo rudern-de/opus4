@@ -97,9 +97,15 @@ class Account_Form_Account extends Application_Form_Model_Abstract
             $this->getElement('username')->setAttrib('disabled', true);
         }
 
+	/*
         if ($login === 'admin') {
             $this->getElement('username')->setAttrib('disabled', true);
-        }
+	}
+	 */
+
+	/* prevent users from changing essential logins */
+	$this->getElement('username')->setAttrib('disabled', true);
+        $this->getElement('email')->setAttrib('disabled', true);
     }
 
     /**

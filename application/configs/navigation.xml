@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configdata>
-    <nav>
+	<nav>
+<!--
         <home>
             <type>mvc</type>
             <label>home_menu_label</label>
             <title>home_menu_label</title>
             <module>home</module>
+            <controller>index</controller>
+            <action>index</action>
+            <class>first</class>
+            <id>primary-nav-home</id>
+	</home>
+-->
+        <home>
+            <type>mvc</type>
+            <label>home_menu_label</label>
+            <title>home_menu_label</title>
+            <module>drv</module>
             <controller>index</controller>
             <action>index</action>
             <class>first</class>
@@ -34,6 +46,17 @@
             <class>icon</class>
         </browsing>
 
+        <tou>
+            <type>mvc</type>
+            <label>tou_menu_label</label>
+            <title>tou_menu_label</title>
+            <module>drv</module>
+            <controller>index</controller>
+            <action>tou</action>
+            <id>primary-nav-tou</id>
+            <class>icon</class>
+        </tou>
+	<!--
         <publish>
             <type>mvc</type>
             <label>publish_menu_label</label>
@@ -44,7 +67,7 @@
             <id>primary-nav-publish</id>
             <class>icon</class>
         </publish>
-
+	-->
         <review>
             <type>mvc</type>
             <label>review_menu_label</label>
@@ -64,7 +87,7 @@
             <action>index</action>
             <id>primary-nav-administration</id>
         </administration>
-
+	<!--
         <help>
             <type>mvc</type>
             <label>help_menu_label</label>
@@ -74,6 +97,17 @@
             <action>help</action>
             <class>last</class>
             <id>primary-nav-help</id>
-        </help>       
+		</help>
+	-->
+	<!-- use alternated help/FAQ -->
+        <help>
+            <type>mvc</type>
+            <label>help_menu_label</label>
+            <title>help_menu_label</title>
+            <module>drv</module>
+            <controller>index</controller>
+            <action>faq</action>
+            <id>primary-nav-faq</id>
+	</help>
     </nav>
 </configdata>
