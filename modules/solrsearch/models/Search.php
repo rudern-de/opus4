@@ -128,11 +128,7 @@ class Solrsearch_Model_Search extends Application_Model_Abstract
      */
     public function isAdvancedSearchRequestValid($request)
     {
-<<<<<<< HEAD
         foreach (['author', 'title', 'persons', 'referee', 'abstract', 'fulltext', 'year', 'series_ids'] as $fieldname) {
-=======
-        foreach (['author', 'title', 'persons', 'referee', 'abstract', 'fulltext',  'year', 'series_ids'] as $fieldname) {
->>>>>>> 07c774fd1 (Extend search with series and result previews)
             $fieldvalue = $request->getParam($fieldname);
             if ($fieldvalue !== null && trim($fieldvalue) !== '') {
                 return true;
