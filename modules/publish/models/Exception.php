@@ -36,10 +36,11 @@ class Publish_Model_Exception extends Exception
 
     /**
      * @param string|null $key
+     * @param int         $code
      */
-    public function __construct($key = null)
+    public function __construct($key = null, $code = 0)
     {
-        parent::__construct($key);
+        parent::__construct($key, $code);
         $this->translateKey = $key;
     }
 
