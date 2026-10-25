@@ -34,7 +34,7 @@ set -e
 
 BASENAME="`which basename`"
 DATE="`which date`"
-PHP="`which php`"
+PHP="`which php7.1`"
 
 if [ "0$#" -lt 2 ] ; then
    echo "USAGE: $0 PHP-SCRIPT LOCK-DIRECTORY [LOG-DIRECTORY]"

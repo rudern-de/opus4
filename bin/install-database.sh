@@ -186,6 +186,6 @@ LimitString
     # Create database schema
     #
 
-    php "$BASEDIR/db/createdb.php"
+    php7.1 "$BASEDIR/db/createdb.php"
 
 fi
