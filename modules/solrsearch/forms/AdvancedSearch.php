@@ -125,14 +125,7 @@ class Solrsearch_Form_AdvancedSearch extends Application_Form_Abstract
 
         $this->setAttrib('class', 'opus_form'); // TODO with underline, change?
 
-        $searchFields = [
-            'author',
-            'title',
-            'persons',
-            'referee',
-            'abstract',
-            'fulltext',
-        ];
+        $searchFields = ['series_ids', 'title', 'fulltext'];
 
         if ($this->searchMode !== 'authorsearch') {
             $searchFields[] = 'year';
@@ -161,9 +154,11 @@ class Solrsearch_Form_AdvancedSearch extends Application_Form_Abstract
 
         foreach ($searchFields as $name) {
             $this->addSearchField($name);
-            $elements[] = $name . 'modifier';
+            if ($name !== 'series_ids') {
+                $elements[] = $name . 'modifier';
+            }
             $elements[] = $name;
-            if ($name === 'author') {
+            if ($name === 'title') {
                 $this->getElement($name)->setAttrib('autofocus', true);
             }
         }
@@ -191,7 +186,11 @@ class Solrsearch_Form_AdvancedSearch extends Application_Form_Abstract
      */
     public function addSearchField($name)
     {
-        $modifier = $this->createElement('SearchFieldModifier', $name . 'modifier');
+        if ($name == "series_ids") {
+           $this->addSeriesSearchField($name);
+           return;
+        }
+        $modifier = $this->createElement('SearchFieldModifier', $name . 'modifier', ['class' => 'form-select']);
         $modifier->setLabel("solrsearch_advancedsearch_field_$name");
         $modifier->setDecorators([
             'ViewHelper',
@@ -209,7 +208,8 @@ class Solrsearch_Form_AdvancedSearch extends Application_Form_Abstract
         }
         $this->addElement($modifier);
 
-        $value = $this->createElement('Text', $name);
+	$value = $this->createElement('Text', $name, ['class' => 'form-text']);
+	$value->setDescription($value->getTranslator()->translate("solrsearch_advancedsearch_description_$name"));
         $value->setAttrib('title', $value->getTranslator()->translate("solrsearch_advancedsearch_tooltip_$name"));
         $value->setDecorators([
             'ViewHelper',
@@ -219,6 +219,34 @@ class Solrsearch_Form_AdvancedSearch extends Application_Form_Abstract
             [['rowClose' => 'HtmlTag'], ['tag' => 'tr', 'closeOnly' => true]],
         ]);
         $this->addElement($value);
+	}
+
+    private function addSeriesSearchField($name)
+    {
+        $selection = $this->createElement('select', $name);
+	$selection->setLabel("solrsearch_advancedsearch_field_$name");
+	$selection->setDecorators([
+            'ViewHelper',
+            'Errors',
+            'Description',
+#            [['labelClose' => 'HtmlTag'], ['tag' => 'td', 'closeOnly' => true]],
+	    [['cssSelectWrapper' => 'HtmlTag'], ['tag' => 'div', 'class' => 'form-select-wrapper full-width']],
+            'Label',
+#            [['labelOpen' => 'HtmlTag'], ['tag' => 'td', 'openOnly' => true]],
+            [['selectWrapper' => 'HtmlTag'], ['tag' => 'td']],
+            [['rowOpen' => 'HtmlTag'], ['tag' => 'tr']],
+	]);
+
+		/* fill with publicly available series */
+        $seriesUtil = new Solrsearch_Model_SeriesUtil();
+		$visibleSeries = $seriesUtil->getVisibleSeries();
+		$options = [ 0 => 'Alle Schriftenreihen' ];
+		foreach ($visibleSeries as $series) {
+			$options[$series['id']] = $series['title'];
+		}
+		$selection->setMultiOptions($options);
+
+		$this->addElement($selection);
     }
 
     /**

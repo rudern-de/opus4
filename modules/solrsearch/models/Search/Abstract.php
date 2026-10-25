@@ -81,7 +81,7 @@ abstract class Solrsearch_Model_Search_Abstract extends Application_Model_Abstra
             array_push($this->filterFields, trim($filterfield));
         }
 
-        $this->searchFields = ['author', 'title', 'persons', 'referee', 'abstract', 'fulltext', 'year'];
+        $this->searchFields = ['author', 'title', 'persons', 'referee', 'abstract', 'fulltext', 'year', 'series_ids'];
     }
 
     /**

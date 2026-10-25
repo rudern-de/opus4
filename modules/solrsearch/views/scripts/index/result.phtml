@@ -52,11 +52,32 @@ $this->authorSearch = $view->authorSearch;
     <?php endif ?>
 
     <div class="results_title">
+        <?php if (!empty($document->getFile())): ?>
+            <?php
+                $file = $document->getFile()[0];
+                $thumbnailPath = sprintf('%s/thumbnails/%d/%s', $view->baseUrl(), $document->getId(), $file->getPathName());
+            ?>
+            <img class="thumbnail" style="float: left; margin: auto; margin-right: .5em; width: 5em; vertical-align: text-top; cursor: auto" src="<?=$thumbnailPath ?>" alt="Vorschau <?=$document->getMainTitle()->getValue() ?>" />
+        <?php endif ?>
         <?= $this->resultTitle() ?>
+        <?php if (! is_null($this->resultYear())) : ?>
+          (<?php if ($result->getType() === 'periodicalpart'): ?>Ausgabe <?= $result->getIssue() ?>, <?php endif; ?><?= $this->resultYear() ?>)
+	<?php endif ?>
+<?php
+		$hl = $view->components['highlighting']->getResult($document->getId());
+		if (count($hl) > 0):
+?>
+	<br/>
+	<span class="query_match_text">
+<?php
+			foreach ($hl as $match_field) {
+				print(join('<span class="ellipsis">... </span>', $match_field));
+			}
+?>
+	</span>
+<?php		 endif; ?>
 
-        <?PHP if ($this->resultYear() !== null) : ?>
-        (<?= $this->resultYear() ?>)
-        <?PHP endif ?>
+	<div style="clear: both"></div>
     </div>
 
     <?php if ($result->getAsset('author') !== null) : ?>

@@ -85,7 +85,7 @@ class Solrsearch_Model_Search extends Application_Model_Abstract
         $params               = $this->createBasicSearchParams($request);
         $params['searchtype'] = $request->getParam('searchtype', Application_Util_Searchtypes::ADVANCED_SEARCH);
 
-        foreach (['author', 'title', 'persons', 'referee', 'abstract', 'fulltext', 'year'] as $fieldname) {
+        foreach (['author', 'title', 'persons', 'referee', 'abstract', 'fulltext', 'year', 'series_ids'] as $fieldname) {
             $fieldvalue = $request->getParam($fieldname, '');
             if ($fieldvalue !== '') {
                 $params[$fieldname]              = $fieldvalue;
@@ -94,7 +94,7 @@ class Solrsearch_Model_Search extends Application_Model_Abstract
                     Query::SEARCH_MODIFIER_CONTAINS_ALL
                 );
             }
-        }
+	}
         return array_merge($params, $this->getFilterParams($request));
     }
 
@@ -128,7 +128,11 @@ class Solrsearch_Model_Search extends Application_Model_Abstract
      */
     public function isAdvancedSearchRequestValid($request)
     {
-        foreach (['author', 'title', 'persons', 'referee', 'abstract', 'fulltext', 'year'] as $fieldname) {
+<<<<<<< HEAD
+        foreach (['author', 'title', 'persons', 'referee', 'abstract', 'fulltext', 'year', 'series_ids'] as $fieldname) {
+=======
+        foreach (['author', 'title', 'persons', 'referee', 'abstract', 'fulltext',  'year', 'series_ids'] as $fieldname) {
+>>>>>>> 07c774fd1 (Extend search with series and result previews)
             $fieldvalue = $request->getParam($fieldname);
             if ($fieldvalue !== null && trim($fieldvalue) !== '') {
                 return true;

@@ -32,5 +32,7 @@
 ?>
 
 <h2><?= $this->translate('solrsearch_title_simple'); ?></h2>
-
-<?php include 'simpleSearchForm.phtml'; ?>
+<p>
+<?= $this->translate('solrsearch_simple_intro') ?>
+</p>
+<?php include('simpleSearchForm.phtml'); ?>

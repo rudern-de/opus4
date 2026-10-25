@@ -179,7 +179,7 @@ class Solrsearch_IndexController extends Application_Controller_Action
         $searchPlugin = $search->getSearchPlugin($searchType);
         $searchPlugin->setView($this->view);
 
-        $query = $searchPlugin->buildQuery($request);
+	$query = $searchPlugin->buildQuery($request);
 
         // if query is null, redirect has already been set
         if ($query !== null) {
@@ -196,6 +196,7 @@ class Solrsearch_IndexController extends Application_Controller_Action
             $resultList = $searchPlugin->performSearch($query, $openFacets);
 
             $this->view->openFacets = $openFacets;
+            $this->view->components = $resultList->getComponents();
 
             // TODO What happens here?
             $searchPlugin->setViewValues($request, $query, $resultList, $searchType);

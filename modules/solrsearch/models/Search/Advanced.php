@@ -75,7 +75,7 @@ class Solrsearch_Model_Search_Advanced extends Solrsearch_Model_Search_Basic
 
         $facetManager = $this->getFacetManager();
 
-        foreach (['author', 'title', 'persons', 'referee', 'abstract', 'fulltext', 'year'] as $fieldname) {
+        foreach (['author', 'title', 'persons', 'referee', 'abstract', 'fulltext', 'year', 'series_ids'] as $fieldname) {
             if (! empty($input[$fieldname])) {
                 $indexField = $fieldname;
                 if ($fieldname === 'year') {
