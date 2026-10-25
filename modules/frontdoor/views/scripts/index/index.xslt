@@ -117,7 +117,75 @@
                      <xsl:apply-templates select="EmbargoDate" mode="fileDownloadEmbargo"/>
                 </xsl:otherwise>
 
-             </xsl:choose>
+            </xsl:choose>
+            <!-- PDF inline viewer -->
+            <!-- snip -->
+            <div id="flipbook-view-background">&#160;</div>
+            <div id="flipbook-view-wrapper">
+                <div id="flipbook-view-close">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Pro 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+                </div>
+                <div id="flipbook-view-container">
+                    <div id="flipbook-app">&#160;</div>
+                    <div id="flipbook-view-nav-prev-page">&#160;</div>
+                    <div id="flipbook-view-nav-next-page">&#160;</div>
+                </div>
+                <div id="flipbook-view-toolbar">
+                    <div class="flipbook-view-button-wrapper">
+                        <div id="flipbook-view-toolbar-first-page" class="flipbook-button" title="Erste Seite">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Pro 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M267.5 440.6c9.5 7.9 22.8 9.7 34.1 4.4s18.4-16.6 18.4-29V96c0-12.4-7.2-23.7-18.4-29s-24.5-3.6-34.1 4.4l-192 160L64 241V96c0-17.7-14.3-32-32-32S0 78.3 0 96V416c0 17.7 14.3 32 32 32s32-14.3 32-32V271l11.5 9.6 192 160z"/></svg>
+                        </div>
+                        <div id="flipbook-view-toolbar-prev-page" class="flipbook-button" title="Vorherige Seite">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Pro 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z" transform="rotate(180, 192, 256)"/></svg>
+                        </div>
+
+                        <div class="page-info">Seite <span id="flipbook-view-toolbar-current-page">:</span>/<span id="flipbook-view-toolbar-last-page-number">:</span></div>
+
+                        <div id="flipbook-view-toolbar-next-page" class="flipbook-button" title="Nächste Seite">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Pro 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg>
+                        </div>
+                        <div id="flipbook-view-toolbar-last-page" class="flipbook-button" title="Letzte Seite">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Pro 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M52.5 440.6c-9.5 7.9-22.8 9.7-34.1 4.4S0 428.4 0 416V96C0 83.6 7.2 72.3 18.4 67s24.5-3.6 34.1 4.4l192 160L256 241V96c0-17.7 14.3-32 32-32s32 14.3 32 32V416c0 17.7-14.3 32-32 32s-32-14.3-32-32V271l-11.5 9.6-192 160z"/></svg>
+                        </div>
+                        <div id="flipbook-view-toolbar-zoom" class="flipbook-button" title="Zoom">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Pro 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM184 296c0 13.3 10.7 24 24 24s24-10.7 24-24V232h64c13.3 0 24-10.7 24-24s-10.7-24-24-24H232V120c0-13.3-10.7-24-24-24s-24 10.7-24 24v64H120c-13.3 0-24 10.7-24 24s10.7 24 24 24h64v64z"/></svg>
+                        </div>
+                        <div id="flipbook-view-toolbar-download" class="flipbook-button" title="Download PDF">
+                            <a href="">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Pro 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>
+                            </a>
+                        </div>
+                        <div id="flipbook-view-toolbar-close" class="flipbook-button" title="Schließen">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Pro 6.4.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script type="module" src="/assets/flipbook/opus.js">
+                <xsl:text>//</xsl:text>
+            </script>
+  <!-- snip -->
+
+
+<!--
+            <div id="pdf-view-background">&#160;</div>
+            <div id="pdf-view-wrapper">
+                <div id="pdf-view-close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 150 150" preserveAspectRatio="xMaxYMax meet">
+                        <path stroke="#dddddd" stroke-width="20" d="M75,0 L75,150Z M0,75 L150,75z" transform="rotate(45, 75, 75)"/>
+                    </svg>
+                </div>
+                <div id="pdf-view-container">
+                    <div id="app"><div class="loader">&#160;</div></div>
+                    <div id="pdf-view-nav-prev-page">&#160;</div>
+                    <div id="pdf-view-nav-next-page">&#160;</div>
+                </div>
+            </div>
+            <script type="module" src="/assets/flipbook/opus.js">
+                <xsl:text>//</xsl:text>
+            </script>
+-->
+            <!-- PDF inline viewer -->
          </xsl:if>
 
           <div id="export" class="services">

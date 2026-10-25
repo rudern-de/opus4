@@ -118,12 +118,26 @@
                      <xsl:attribute name="href">
                         <xsl:copy-of select="$fileLink" />
                      </xsl:attribute>
+                     <xsl:attribute name="title"><xsl:text>Datei herunterladen</xsl:text></xsl:attribute>
                      <xsl:copy-of select="$fileLinkText" />
                   </xsl:element>
-                   <xsl:copy-of select="$flagIcon" />
-                   <xsl:if test="@FileSize">
-                       <div class="file-size">(<xsl:value-of select="round(@FileSize div 1024)" />KB)</div>
-                   </xsl:if>
+                  <xsl:copy-of select="$flagIcon" />
+                  <xsl:if test="@FileSize">
+                      <div class="file-size">(<xsl:value-of select="round(@FileSize div 1024)" />KB)</div>
+                  </xsl:if>
+                  <xsl:if test="@MimeType = 'application/pdf'">
+                      <div>
+                        <xsl:element name="a">
+                          <xsl:attribute name="id"><xsl:text>flipbook-view-trigger</xsl:text></xsl:attribute>
+                          <xsl:attribute name="href"><xsl:text>#</xsl:text></xsl:attribute>
+                          <xsl:attribute name="data-pdf-src"><xsl:copy-of select="$fileLink"/></xsl:attribute>
+                          <!-- We use the document ID here, not the one of the file (!), so it will be broken when a document has multiple files -->
+                          <xsl:attribute name="data-meta-src"><xsl:value-of select="concat('/pages/', ../@Id, '/pages.json')"/></xsl:attribute>
+                          <xsl:attribute name="title"><xsl:text>Durchblättern</xsl:text></xsl:attribute>
+                          <xsl:text>Durchblättern</xsl:text>
+                        </xsl:element>
+                      </div>
+                  </xsl:if>
                </div>
             </xsl:when>
             <xsl:otherwise>

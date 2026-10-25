@@ -95,6 +95,11 @@
     </xsl:template>
 
     <xsl:template name="SortedAbstracts">
+        <xsl:if test="normalize-space(File/@PathName) and File[@VisibleInFrontdoor='1']">
+            <xsl:apply-templates select="File[@VisibleInFrontdoor='1']" mode="thumbnail">
+                <xsl:sort select="@SortOrder" data-type="number" />
+            </xsl:apply-templates>
+        </xsl:if>
         <ul>
         <xsl:for-each select="TitleAbstract">
             <xsl:if test="(@Language = $docLang) or (position() = 1 and not($docLang))">
@@ -179,4 +184,18 @@
             </li>
     </xsl:template>
 
+    <xsl:template match="File[@VisibleInFrontdoor='1']" mode="thumbnail">
+        <xsl:variable name="fileUrl"><xsl:value-of select="concat($baseUrl, '/files/', ../@Id, '/', php:function('urlencode', string(@PathName)))"/></xsl:variable>
+        <xsl:variable name="thumbnailUrl"><xsl:value-of select="concat($baseUrl, '/thumbnails/', ../@Id, '/', php:function('urlencode', string(@PathName)))"/></xsl:variable>
+        <xsl:if test="@MimeType = 'application/pdf'">
+            <a href="">
+                <xsl:attribute name="href"><xsl:value-of select="$fileUrl"/></xsl:attribute>
+                <img class="thumbnail">
+                    <xsl:attribute name="src"><xsl:value-of select="$thumbnailUrl"/></xsl:attribute>
+                    <xsl:attribute name="alt">Preview of <xsl:value-of select="@PathName"/></xsl:attribute>
+                </img>
+            </a>
+            </xsl:if>
+    </xsl:template>
+   
 </xsl:stylesheet>

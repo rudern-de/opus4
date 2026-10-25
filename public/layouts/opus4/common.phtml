@@ -104,6 +104,7 @@ if (in_array($this->moduleName, ['admin', 'review', 'setup', 'account']) || filt
 
 $this->headLink()
     ->prependStylesheet($this->baseUrl() . '/' . $config->css->jqueryui->path, 'screen')
+    ->prependStylesheet($this->baseUrl() . '/' . 'assets/flipbook/styles.css')
     ->headLink([
         'rel'  => 'shortcut icon',
         'type' => 'image/x-icon',
