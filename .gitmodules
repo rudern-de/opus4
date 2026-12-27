@@ -1,0 +1,3 @@
+[submodule "public/layouts/drv2023"]
+	path = public/layouts/drv2023
+	url = git@github.com:rudern-de/opus4-layout-drv.git
