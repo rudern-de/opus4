@@ -1,0 +1,162 @@
+diff --git a/conf/schema.xml b/conf/schema.xml
+index 812e6bc..6848d58 100644
+--- a/conf/schema.xml
++++ b/conf/schema.xml
+@@ -76,7 +76,7 @@
+         <field name="author" type="text" indexed="true" stored="true" multiValued="true"/>
+         <field name="author_facet" type="string" indexed="true" stored="false" multiValued="true"/>
+         <field name="referee" type="text" indexed="true" stored="false" multiValued="true"/>
+-        <field name="fulltext" type="text" indexed="true" stored="false" multiValued="true" omitNorms="false"/>
++        <field name="fulltext" type="text" indexed="true" stored="true" multiValued="true" omitNorms="false"/>
+         <field name="persons" type="text" indexed="true" stored="false" multiValued="true"/>
+         <field name="language" type="string" indexed="true" stored="false"/>
+         <field name="subject" type="string" indexed="true" stored="false" multiValued="true"/>
+diff --git a/conf/solrconfig.xml b/conf/solrconfig.xml
+index 846434f..c14cd04 100644
+--- a/conf/solrconfig.xml
++++ b/conf/solrconfig.xml
+@@ -4,7 +4,7 @@
+ 
+     <luceneMatchVersion>7.7.2</luceneMatchVersion>
+ 
+-    <lib dir="${solr.install.dir:../../..}/contrib/extraction/lib" />
++    <lib dir="${solr.install.dir:../../..}/modules/extraction/lib" />
+     <lib dir="${solr.install.dir:../../..}/dist" regex="solr-cell-\d.*\.jar" />
+     <lib dir="${solr.install.dir:../../..}/dist" regex="solr-dataimporthandler-\d.*\.jar" />
+ 
+diff --git a/src/Result/Base.php b/src/Result/Base.php
+index 696be4e..501eb6b 100644
+--- a/src/Result/Base.php
++++ b/src/Result/Base.php
+@@ -48,7 +48,8 @@ class Base
+         'matches'   => null,
+         'count'     => null,
+         'querytime' => null,
+-        'facets'    => null,
++	'facets'    => null,
++	'components' => null
+     ];
+ 
+     protected $validated = false;
+@@ -325,6 +326,15 @@ class Base
+         return $this->data['querytime'];
+     }
+ 
++    public function getComponents()
++    {
++        return $this->data['components'];
++    }
++
++    public function setComponents($components)
++    {
++        $this->data['components'] = $components;
++    }
+ 
+     public function __get($name)
+     {
+@@ -336,7 +346,10 @@ class Base
+                 return $this->getAllMatchesCount();
+ 
+             case 'querytime':
+-                return $this->getQueryTime();
++		    return $this->getQueryTime();
++
++            case 'components':
++		    return $this->getComponents();
+ 
+             default:
+                 throw new \RuntimeException('invalid request for property ' . $name);
+diff --git a/src/Solr/Solarium/Adapter.php b/src/Solr/Solarium/Adapter.php
+index 81782ec..286c8dc 100755
+--- a/src/Solr/Solarium/Adapter.php
++++ b/src/Solr/Solarium/Adapter.php
+@@ -91,7 +91,7 @@ class Adapter extends \Opus\Search\Adapter implements Indexing, Searching, Extra
+      */
+     protected function execute($query, $actionText)
+     {
+-        try {
++	try {
+             $result = $this->client->execute($query);
+         } catch (\Solarium\Exception\HttpException $e) {
+             $msg = sprintf('%s: %d %s', $actionText, $e->getCode(), $e->getStatusMessage());
+@@ -398,13 +398,15 @@ class Adapter extends \Opus\Search\Adapter implements Indexing, Searching, Extra
+         // create result descriptor
+         $result = Base::create()
+             ->setAllMatchesCount($request->getNumFound())
+-            ->setQueryTime($request->getQueryTime());
++	    ->setQueryTime($request->getQueryTime());
+ 
+         // add description on every returned match
+         $excluded = 0;
+-        foreach ($request->getDocuments() as $document) {
++	foreach ($request->getDocuments() as $document) {
++		#var_dump($document);
+             /** @var \Solarium\QueryType\Select\Result\Document $document */
+-            $fields = $document->getFields();
++		$fields = $document->getFields();
++		#var_dump(array_keys($fields));
+ 
+             if (array_key_exists('id', $fields)) {
+                 $match = $result->addMatch($fields['id']);
+@@ -457,6 +459,9 @@ class Adapter extends \Opus\Search\Adapter implements Indexing, Searching, Extra
+             }
+         }
+ 
++	// (drv): pass components (esp. highlighting) up to result
++	$result->setComponents($request->getComponents());
++
+         return $result;
+     }
+ 
+@@ -536,7 +541,31 @@ class Adapter extends \Opus\Search\Adapter implements Indexing, Searching, Extra
+                 if ($facet->isFacetOnly()) {
+                     $query->setFields([]);
+                 }
+-            }
++	    }
++
++/*
++	    echo "<!--\n";
++	    echo $query->getQuery();
++	    var_dump($query);
++	    echo "\n-----\n";
++	    var_dump($parameters);
++	    echo "-->\n";
++*/
++
++	    // (drv) configure highlighting */
++	    $hlcomp = \Solarium\QueryType\Select\Query\Query::COMPONENT_HIGHLIGHTING;
++	    $highlighting = $query->getComponent($hlcomp, true);
++	    $highlighting->addField('text,fulltext,title');
++	    // hack to check for advanced search
++	    if (strpos($query->getQuery(), '{!lucene') === 0) {
++                // consider only textfields for highlighting (otherwise series_id, e.g., might be inserted)
++	        $highlighting->setRequireFieldMatch(true);
++	    }
++	    $highlighting->setSnippets(3);
++	    // based on search for pdf with highest number of pages (about 100) and getting
++	    // the char count from `pdftotext ./4291/Rudersport_1957_06.pdf - | wc -m`
++	    $highlighting->setMaxAnalyzedChars(500 * 1000);
++	    $query->setComponent($hlcomp, $highlighting);
+         }
+ 
+         return $query;
+diff --git a/src/Util/Searcher.php b/src/Util/Searcher.php
+index e972f7a..9db94b9 100755
+--- a/src/Util/Searcher.php
++++ b/src/Util/Searcher.php
+@@ -68,11 +68,13 @@ class Searcher
+      */
+     public function search($query, $validateDocIds = true)
+     {
++#	    debug_print_backtrace();
++#	    die;
+         try {
+             Log::get()->debug("query: " . $query->getQ());
+ 
+             // get service adapter for searching
+-            $service = Service::selectSearchingService(null, 'solr');
++	    $service = Service::selectSearchingService(null, 'solr');
+ 
+             // basically create query
+             $request = $service->createQuery()
