@@ -196,11 +196,14 @@ class Solrsearch_Form_AdvancedSearch extends Application_Form_Abstract
             'ViewHelper',
             'Errors',
             'Description',
-            [['selectWrapper' => 'HtmlTag'], ['tag' => 'td']],
-            [['labelClose' => 'HtmlTag'], ['tag' => 'td', 'closeOnly' => true]],
+           [['cssSelectWrapper' => 'HtmlTag'], ['tag' => 'div', 'class' => 'form-select-wrapper']],
+#            [['selectWrapper' => 'HtmlTag'], ['tag' => 'td']],
+#            [['labelClose' => 'HtmlTag'], ['tag' => 'td', 'closeOnly' => true]],
             'Label',
-            [['labelOpen' => 'HtmlTag'], ['tag' => 'td', 'openOnly' => true]],
-            [['rowOpen' => 'HtmlTag'], ['tag' => 'row', 'openOnly' => true]],
+#            [['labelOpen' => 'HtmlTag'], ['tag' => 'td', 'openOnly' => true]],
+#            [['rowOpen' => 'HtmlTag'], ['tag' => 'row', 'openOnly' => true]],
+           [['selectWrapper' => 'HtmlTag'], ['tag' => 'td', 'openOnly' => true ]],
+            [['rowOpen' => 'HtmlTag'], ['tag' => 'tr', 'openOnly' => true ]]
         ]);
 
         if ($name === 'fulltext') {
@@ -215,7 +218,7 @@ class Solrsearch_Form_AdvancedSearch extends Application_Form_Abstract
             'ViewHelper',
             'Errors',
             'Description',
-            [['cellWrapper' => 'HtmlTag'], ['tag' => 'td']],
+            [['cellWrapper' => 'HtmlTag'], ['tag' => 'td', 'closeOnly' => true ]],
             [['rowClose' => 'HtmlTag'], ['tag' => 'tr', 'closeOnly' => true]],
         ]);
         $this->addElement($value);
